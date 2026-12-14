@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neetipalli Karthik | Cybersecurity & SOC Analyst</title>
+  <!-- Classic Serif + Monospace Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Interactive Canvas Background -->
+  <canvas id="cyber-canvas"></canvas>
+
+  <!-- Navigation Header with Mobile Hamburger & Red Scroll Line -->
+  <header class="navbar">
+    <div class="logo">
+      <span class="status-dot"></span> Neetipalli.B.A.Sri.Karthik
+    </div>
+
+    <button class="hamburger" id="hamburger-btn" aria-label="Toggle Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav id="nav-menu">
+      <ul class="nav-links">
+        <li><a href="#about">01. About</a></li>
+        <li><a href="#experience">02. Experience</a></li>
+        <li><a href="#simulator">03. Live SOC</a></li>
+        <li><a href="#skills">04. Arsenal</a></li>
+        <li><a href="#projects">05. Operations</a></li>
+        <li><a href="#certifications">06. Credentials</a></li>
+        <li><a href="#education">07. Education</a></li>
+        <li><a href="#contact">08. Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Animated Red Scroll Progress Line -->
+    <div class="nav-progress-bar" id="nav-progress-bar"></div>
+  </header>
+
+ <!-- Hero Section (Editorial Split Layout) -->
+  <section id="hero" class="hero-section">
+    <!-- Left Vertical Margin Tag (Matches Reference Layout) -->
+    <div class="hero-vertical-rail">
+      <span>SOC ANALYST // 2026</span>
+      <div class="rail-line"></div>
+      <span>NK.SEC</span>
+    </div>
+
+    <div class="hero-grid">
+      <!-- Left Column: Stats, Display Heading & CTA -->
+      <div class="hero-content reveal">
+        <!-- Key Metrics Row (Like +200 / +50 in reference) -->
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-num green-text">+15</span>
+            <span class="stat-label">Security Labs & Audits</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num red-text">+500</span>
+            <span class="stat-label">SIEM Alerts Triaged</span>
+          </div>
+        </div>
+
+        <p class="terminal-prefix">[root@karthik-soc ~]# ./init_profile.sh</p>
+        <h1 class="classic-title hero-display">Hello.</h1>
+        <h2 class="typing-container">
+          <span class="red-accent">&mdash;</span> It's <strong> Karthik</strong>, <span id="typed-text" class="green-text"></span><span class="cursor">|</span>
+        </h2>
+        <p class="hero-desc">
+          B.Tech Cybersecurity Graduate specializing in Security Operations (SOC), SIEM Log Analysis, Incident Triage, and Defensive Security Tooling.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#simulator" class="btn btn-green">Launch SOC Console</a>
+          <a href="#projects" class="btn btn-red">Inspect Operations</a>
+          <a href="resume.pdf" download class="btn btn-outline">Download CV &darr;</a>
+        </div>
+
+        <a href="#about" class="scroll-indicator">Scroll down &darr;</a>
+      </div>
+
+      <!-- Right Column: Large Monochrome Hero Portrait -->
+      <div class="hero-portrait-container reveal">
+        <div class="portrait-glow"></div>
+        <!-- Save your transparent cutout photo as 'hero-portrait.png' -->
+        <img 
+          src="hero-portrait.png" 
+          alt="Neetipalli Karthik Portrait" 
+          class="hero-portrait-img"
+          onerror="this.src='profile.jpg';"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- 01. About & 3D Interactive Security ID Card -->
+  <section id="about" class="section">
+    <div class="container reveal">
+      <div class="section-header">
+        <span class="section-num">01 //</span>
+        <h2 class="classic-heading">Executive Dossier</h2>
+        <div class="header-line"></div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+Cybersecurity graduate and Junior SOC Analyst with hands-on experience in real-time security monitoring, alert triage, and log analysis across Splunk and Seceon SIEM platforms in a live SOC environment.
+          </p>
+          <p>
+Comfortable working across both sides of the SIEM lifecycle: detecting and responding to threats as an analyst, and writing SPL searches, building dashboards, and tuning correlation rules to keep the platform itself running effectively. Skilled with Wireshark and Nmap for network-level investigation.
+          </p>
+          <p class="id-instruction">
+            <span class="green-text">[TIP]</span> Move your cursor over the clearance badge to inspect holographic telemetry, or <strong>click the card</strong> to flip for back-side credentials.
+          </p>
+        </div>
+
+        <!-- Interactive 3D Security Clearance ID Card -->
+        <div class="id-card-wrapper">
+          <div class="id-card" id="security-id-card" title="Click to flip badge">
+            
+            <!-- FRONT OF ID CARD -->
+            <div class="id-face id-front">
+              <div class="id-glare" id="id-glare"></div>
+              <div class="id-lanyard-slot"></div>
+              
+              <div class="id-header">
+                <span class="id-org">SOC // DEFENSIVE </span>
+                <span class="id-clearance">CLEARANCE: L1-ANALYST</span>
+              </div>
+
+              <div class="id-profile-row">
+                <div class="id-primary-info">
+                  <span class="id-label">OPERATIVE NAME</span>
+                  <h3 class="id-name">Neetipalli Karthik</h3>
+                  <span class="id-role">Cybersecurity & SOC Analyst</span>
+                  <span class="id-status"><span class="status-dot"></span> ACTIVE // VERIFIED</span>
+                </div>
+              </div>
+
+              <div class="id-details-grid">
+                <div>
+                  <span class="id-label">ID NUMBER</span>
+                  <p>NK-2026-SOC01</p>
+                </div>
+                <div>
+                  <span class="id-label">CREDENTIAL</span>
+                  <p>B.Tech Cybersecurity</p>
+                </div>
+                <div>
+                  <span class="id-label">BASE / REGION</span>
+                  <p> INDIA </p>
+                </div>
+                <div>
+                  <span class="id-label">ISSUED</span>
+                  <p>2026 // VALID</p>
+                </div>
+              </div>
+
+              <div class="id-footer">
+                <span class="flip-hint">[ CLICK BADGE TO FLIP &circlearrowright; ]</span>
+              </div>
+            </div>
+
+            <!-- BACK OF ID CARD -->
+            <div class="id-face id-back">
+              <div class="id-magnetic-strip"></div>
+              <div class="id-back-content">
+                <span class="id-label red-text">AUTHORIZED SECURITY CLEARANCE</span>
+                <p class="id-policy">
+                  This credential verifies identity and technical authorization for Security Operations, SIEM Incident Triage, and Digital Forensics.
+                </p>
+
+                <div class="id-back-specs">
+                  <p><span class="green-text">CORE STACK:</span> Splunk, Seceon, Wireshark, Kali</p>
+                  <p><span class="green-text">PRIOR OPS:</span> SOC Intern @ TechD (2026)</p>
+                  <p><span class="green-text">CONTACT:</span> neetipallikarthik1@gmail.com</p>
+                </div>
+
+                <div class="id-barcode"></div>
+                <span class="id-hash">SHA256: 9F86D081884C7D659A2FEAA0C55AD015</span>
+                <span class="flip-hint">[ CLICK TO RETURN &circlearrowleft; ]</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. Experience Section -->
+  <section id="experience" class="section">
+    <div class="container reveal">
+      <div class="section-header">
+        <span class="section-num">02 //</span>
+        <h2 class="classic-heading">Field Experience</h2>
+        <div class="header-line"></div>
+      </div>
+
+      <p class="timeline-kicker">// TIMELINE OF SOC FIELD OPERATIONS</p>
+
+      <div class="timeline">
+        
+        <!-- Entry 1: TechD SOC Intern with Side Document Verification Options -->
+        <div class="timeline-item">
+          <div class="timeline-marker active-node"></div>
+          <div class="timeline-content card-hover exp-split-card">
+            
+            <!-- Left: Role & Operations Details -->
+            <div class="exp-details-left">
+              <span class="timeline-date">DEC 2025 / JAN 2026 &mdash; APR 2026</span>
+              <h3>SOC Intern</h3>
+              <div class="timeline-org-row">
+                <span class="org-name">TechD Cybersecurity Limited, Gujarat</span>
+                <span class="lab-badge">Live SOC Lab</span>
+              </div>
+              <p class="timeline-desc">
+                Monitored real-time security alerts and performed log analysis across SIEM platforms (Splunk, Seceon) to identify threat vectors, malicious traffic, and unauthorized access attempts in a live SOC environment. Gained hands-on exposure to SOC operations, incident detection &amp; response, network monitoring, and escalation procedures.
+              </p>
+            </div>
+
+            <!-- Right: 2 Interactive Document Options -->
+            <div class="exp-docs-right">
+              <span class="doc-panel-label">[ VERIFIED RECORDS ]</span>
+
+              <button 
+                type="button" 
+                class="exp-doc-btn doc-red open-doc-modal"
+                data-doc-src="techd-appointment.png"
+                data-doc-title="TechD Cybersecurity Ltd. — Internship Appointment Letter (Ref: TDL/TD/2025-26)"
+              >
+                <div class="doc-btn-top">
+                  <span class="doc-tag">01 // OFFER</span>
+                  <span class="doc-arrow">&nearr;</span>
+                </div>
+                <strong>Appointment Letter</strong>
+                <small>Issued: 06 Jan 2026</small>
+              </button>
+
+              <button 
+                type="button" 
+                class="exp-doc-btn doc-green open-doc-modal"
+                data-doc-src="techd-completion.png"
+                data-doc-title="TechD Cybersecurity Ltd. — Internship Completion Letter (Ref: TDL/TD/2026-27)"
+              >
+                <div class="doc-btn-top">
+                  <span class="doc-tag">02 // COMPLETION</span>
+                  <span class="doc-arrow">&nearr;</span>
+                </div>
+                <strong>Completion Letter</strong>
+                <small>Issued: 24 Apr 2026</small>
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Entry 2 -->
+        <div class="timeline-item">
+          <div class="timeline-marker"></div>
+          <div class="timeline-content card-hover">
+            <span class="timeline-date">JUN 2025 &mdash; JUL 2025</span>
+            <h3>Cybersecurity &amp; Ethical Hacking Intern</h3>
+            <div class="timeline-org-row">
+              <span class="org-name">Tamizhan Skills Lab Core</span>
+            </div>
+            <p class="timeline-desc">
+              Enhanced SOC threat detection accuracy by creating custom log analysis filters and optimizing incident response triggers.
+            </p>
+          </div>
+        </div>
+
+        <!-- Entry 3 -->
+        <div class="timeline-item">
+          <div class="timeline-marker"></div>
+          <div class="timeline-content card-hover">
+            <span class="timeline-date">JUN 2025 &mdash; JUL 2025</span>
+            <h3>Cyber Security Intern</h3>
+            <div class="timeline-org-row">
+              <span class="org-name">Elevate Labs Infrastructure Bases</span>
+            </div>
+            <p class="timeline-desc">
+              Performed comprehensive vulnerability assessments on enterprise systems, identifying critical flaws and prioritizing remediation steps.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. Interactive SIEM Alert Simulator -->
+  <section id="simulator" class="section">
+    <div class="container reveal">
+      <div class="section-header">
+        <span class="section-num">03 //</span>
+        <h2 class="classic-heading">Live SIEM Triage Console</h2>
+        <div class="header-line"></div>
+      </div>
+      <p class="section-subtitle">Click an incoming alert below to inspect raw telemetry and execute L1 triage remediation.</p>
+
+      <div class="siem-console">
+        <div class="siem-header">
+          <span><span class="status-dot"></span> SECEON / SPLUNK LIVE STREAM</span>
+          <span class="red-text" id="active-threats-count">ACTIVE ALERTS: 3</span>
+        </div>
+
+        <div class="siem-body">
+          <!-- Left: Alert Feed -->
+          <div class="alert-list" id="alert-list">
+            <button class="alert-item active" data-alert="0">
+              <span class="badge-crit">CRITICAL</span>
+              <div>
+                <strong>Brute-Force SSH Attempt</strong>
+                <small>SRC: 185.220.101.4 &rarr; DST: 10.0.4.12</small>
+              </div>
+            </button>
+
+            <button class="alert-item" data-alert="1">
+              <span class="badge-high">HIGH</span>
+              <div>
+                <strong>Suspicious PowerShell EncodedCmd</strong>
+                <small>HOST: WIN-FINANCE-04 // PID: 4812</small>
+              </div>
+            </button>
+
+            <button class="alert-item" data-alert="2">
+              <span class="badge-med">MEDIUM</span>
+              <div>
+                <strong>Anomalous Outbound DNS Beaconing</strong>
+                <small>SRC: 10.0.8.45 &rarr; c2-sync.xyz</small>
+              </div>
+            </button>
+          </div>
+
+          <!-- Right: Log Inspector & Triage Action -->
+          <div class="log-inspector">
+            <div class="log-screen" id="log-screen"></div>
+            <div class="triage-actions">
+              <button class="btn btn-red" id="contain-btn">Execute Containment</button>
+              <span class="triage-status" id="triage-status">Status: Awaiting Analyst Action</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Skills Arsenal Section -->
+  <section id="skills" class="section">
+    <div class="container reveal">
+      <div class="section-header">
+        <span class="section-num">04 //</span>
+        <h2 class="classic-heading">Technical Arsenal</h2>
+        <div class="header-line"></div>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-box card-hover">
+          <h3 class="green-text">[ SIEM & Monitoring ]</h3>
+          <div class="tags">
+            <span>Splunk</span>
+            <span>Seceon SIEM</span>
+            <span>Wazuh</span>
+            <span>Log Analysis</span>
+            <span>Incident Triage</span>
+          </div>
+        </div>
+        <div class="skill-box card-hover">
+          <h3 class="red-text">[ Network & Forensics ]</h3>
+          <div class="tags">
+            <span>Wireshark</span>
+            <span>Nmap</span>
+            <span>Snort IDS/IPS</span>
+            <span>Digital Forensics</span>
+            <span>Vulnerability Assessment</span>
+          </div>
+        </div>
+        <div class="skill-box card-hover">
+          <h3 class="green-text">[ Security & Dev Stack ]</h3>
+          <div class="tags">
+            <span>Kali Linux</span>
+            <span>Python</span>
+            <span>FastAPI / Flask</span>
+            <span>React</span>
+            <span>API Security</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+<!-- 05. Operations: Compendium of Cyber Forensic Intel Data Reports -->
+  <section id="projects" class="section">
+    <div class="container reveal">
+      <div class="section-header">
+        <span class="section-num">05 //</span>
+        <h2 class="classic-heading">Threat Forensics Reports</h2>
+        <div class="header-line"></div>
+      </div>
+      <p class="section-subtitle">
+        <span class="green-text">[ THREAT_FORENSICS_REPORTS ]</span> Deep-dive technical evidence, exact system queries, threat indicators, and cryptographic validations derived straight from my personal lab files.
+      </p>
+
+      <div class="intel-grid">
+        
+        <!-- Report Card Component 1: Boss of the SOC v1 -->
+        <article class="intel-card card-hover">
+          <div class="intel-header-meta">
+            <span class="intel-tag-pill alert-critical">LAB EXERCISE CASE</span>
+            <span class="intel-id">REF: Boss of the SOC v1 updated.pdf</span>
+          </div>
+          <h3>Splunk Enterprise Threat Hunting Compendium</h3>
+          <p class="intel-summary">Comprehensive attack chain reconstruction targeting the web application server domain <code>imreallynotbatman.com</code> within the BOTSv1 raw environment dataset matrix.</p>
+          
+          <div class="dropdown-intel-content">
+            <div class="query-block">
+              <span class="lbl">SCANNER FINGERPRINTING QUERY:</span>
+              <code>index=botsv1 sourcetype=stream:http imreallynotbatman.com</code>
+              <p class="desc">Surfaced raw request headers identifying malicious payload reconnaissance originating from <strong>Acunetix Web Vulnerability Scanner Free Edition (WVS/10.0)</strong>.</p>
+            </div>
+            <div class="query-block">
+              <span class="lbl">ATTACKER COMPROMISE FLOW ENRICHMENT:</span>
+              <code>index="botsv1" sourcetype="stream:http" imreallynotbatman.com | fields src_ip</code>
+              <p class="desc">Isolated external threat source adversary IP <strong>40.80.148.42</strong> executing persistent automated high-volume HTTP POST credential brute-forcing targets against localized target host destination IP <strong>192.168.250.70</strong>.</p>
+            </div>
+            <div class="query-block">
+              <span class="lbl">DEFACEMENT INDICATORS &amp; MALWARE UPLOADS:</span>
+              <code>index="botsv1" sourcetype="stream:http" http_method=POST dest=192.168.250.70 ".exe"</code>
+              <p class="desc">Uncovered unauthorized upload vectors deploying payload file <strong>3791.exe</strong>. Extracted active system execution parameters via Sysmon logs using event signature ID <strong>AAE3F5A29935E6ABCC2C2754D12A9AF0</strong> (Cross-referenced and flag verified malicious on VirusTotal).</p>
+            </div>
+            <div class="query-block">
+              <span class="lbl">BRUTE-FORCE METRICS BREAKDOWN &amp; COMPROMISE TIMELINE:</span>
+              <p class="desc">Adversary infrastructure leveraged automation bots running scripts via <code>Python-urllib/2.7</code> client agent wrappers to attempt hundreds of access values. Initial test run path logged string <code>12345678</code> before finding true active administrative authorization password token <code>batman</code>. Calculated exact system containment gap window: exactly <strong>74.46 seconds</strong> elapsed between correct key exposure tracking and subsequent full administrative shell takeover.</p>
+            </div>
+            <div class="query-block">
+              <span class="lbl">CERBER RANSOMWARE MULTI-STAGE ATTACK COMPONENT ANALYSIS:</span>
+              <p class="desc">Traced internal workstation host compromise <code>we8105desk</code> (IP: <strong>192.168.250.100</strong>) accessing directory shares via active LDAP stream sessions. Threat indicators tracked to Suricata alert ID signature <strong>2816763</strong> confirming encryption beaconing routes. The system triggered a script deployment sequence launching file <code>121214.tmp</code> spawned via Parent Process ID <strong>3968</strong>, which initiated macro code obfuscation leveraging <strong>Steganography</strong> routines hidden inside carrier image <code>mhtr.jpg</code> to pull instructions directing assets to host domain <code>solidaritedeproximite.org</code> before forcing users to FQDN node <code>cerberfihyedStrqa.amfi10.win</code>.</p>
+            </div>
+          </div>
+          <button type="button" class="btn btn-green toggle-intel-btn">EXPAND COMPLETE INVESTIGATION PARAMETERS &darr;</button>
+        </article>
+
+        <!-- Report Card Component 2: Silver Ticket Attack -->
+        <article class="intel-card card-hover">
+          <div class="intel-header-meta">
+            <span class="intel-tag-pill alert-warning">ACTIVE DIRECTORY FORENSICS</span>
+            <span class="intel-id">REF: Silver Ticket Attack.pdf</span>
+          </div>
+          <h3>Kerberos Silver Ticket Forgery &amp; TGS Hijacking Lab</h3>
+          <p class="intel-summary">Post-exploitation compromise tracking validating persistence and unauthorized resource hijacking targeting Active Directory domain systems.</p>
+          
+          <div class="dropdown-intel-content">
+            <div class="query-block">
+              <span class="lbl">PHASE 1: LSASS SERVICE MACHINE ACCOUNT DUMP</span>
+              <code>mimikatz # lsadump::lsa /patch/name: KARTHIK-AD-DC$</code>
+              <p class="desc">Demonstrated execution of Local Security Authority memory patching to harvest the NTLM master key hash belonging to target asset: <code>24eb3e959bebd6530c8b69d60269746c</code> under domain authority <strong>karthik.edu</strong>.</p>
+            </div>
+            <div class="query-block">
+              <span class="lbl">PHASE 2: MEMORY INJECTION PASS-THE-TICKET PROTOCOL</span>
+              <code>kerberos::golden /user:Administrator /domain:karthik.edu /sid:S-1-5-21-1269530555-99593447-1202306732 /rc4:24eb3e959bebd6530c8b69d60269746c /target:KARTHIK-AD-DC.karthik.edu /service:cifs /ptt</code>
+              <p class="desc">Forged a malicious Service Ticket (TGS) for the Common Internet File System (CIFS) service account. Bypassed Key Distribution Center validation nodes entirely, forcing immediate administrative token injection into localized current memory tables.</p>
+            </div>
+            <div class="query-block">
+              <span class="lbl">SIEM TRACE &amp; MITIGATION SIGNATURE DETECTION FOOTPRINT:</span>
+              <p class="desc">Logged tracking indicators on the target host via Splunk security matrices monitoring Kerberos Service Ticket requests (<strong>EventCode 4769</strong>) and successful authorization handshakes (<strong>EventCode 4624</strong>). Identified anomalies by tracking explicit structural tells: forged ticket lifetime values assigned a hardcoded <strong>10-year validity window</strong> using outdated legacy <strong>RC4-HMAC</strong> algorithm types.</p>
+            </div>
+          </div>
+          <button type="button" class="btn btn-red toggle-intel-btn">EXPAND COMPLETE INVESTIGATION PARAMETERS &darr;</button>
+        </article>
+
+        <!-- Report Card Component 3: Golden Ticket Attack -->
+        <article class="intel-card card-hover">
+          <div class="intel-header-meta">
+            <span class="intel-tag-pill alert-critical">DOMAIN COMPROMISE LAB</span>
+            <span class="intel-id">REF: Golden Ticket Attack.pdf</span>
+          </div>
+          <h3>Kerberos Golden Ticket Forgery &amp; Full Domain Takeover</h3>
+          <p class="intel-summary">Complete identity simulation lab capturing total domain control parameters via the extraction of Active Directory Kerberos master account keys.</p>
+          
+          <div class="dropdown-intel-content">
+            <div class="query-block">
+              <span class="lbl">CREDENTIAL HARVESTING VIA LSASS INJECTION:</span>
+              <code>mimikatz # lsadump::lsa /inject /name:krbtgt</code>
+              <p class="desc">Targeted memory allocations on compromised DC controller node <code>WIN-A03JVNT2710.karthik.local</code>. Successfully extracted master security account identifier SID <code>S-1-5-21-2779700579-1738032957-3059349766</code> and key NTLM structural string hash: <code>e96130d894578c0bace685fd8e8c65be</code>.</p>
+            </div>
+            <div class="query-block">
+              <span class="lbl">FORGED TGT TICKET INJECTION LAYER:</span>
+              <code>mimikatz # kerberos::golden /user:Administrator /domain:karthik.local /sid:S-1-5-21-2779700579-1738032957-3059349766 /krbtgt:8e969d9d8d13798732f8a696d6821495 /ptt</code>
+              <p class="desc">Constructed a counterfeit Ticket-Granting Ticket (TGT). Injected the token directly into the running logon session using the Pass-The-Ticket flag, completely bypassing domain authentication checks.</p>
+            </div>
+            <div class="query-block">
+              <span class="lbl">SIEM TRIAGE IR ANALYSIS TIMELINE MARKERS:</span>
+              <p class="desc">Reconstructed attack path via Splunk. Detected execution anomalies using <strong>EventCode 4688</strong> mapping <code>mimikatz.exe</code> deployment signatures. Flagged the forged ticket footprint within TGT requests (<strong>EventCode 4768</strong>), which showed an abnormal <strong>10-year validity window</strong> matching the Golden Ticket fingerprint.</p>
+            </div>
+          </div>
+          <button type="button" class="btn btn-green toggle-intel-btn">EXPAND COMPLETE INVESTIGATION PARAMETERS &darr;</button>
+        </article>
+
+        <!-- Report Card Component 4: Cryptographic & Steganography Labs -->
+        <article class="intel-card card-hover">
+          <div class="intel-header-meta">
+            <span class="intel-tag-pill alert-info">CRYPTOGRAPHIC ASSURANCE</span>
+            <span class="intel-id">REF: Hashing &amp; Steganography Reports</span>
+          </div>
+          <h3>Cryptographic Hashing &amp; Image Steganography Labs</h3>
+          <p class="intel-summary">Practical file security exercises testing data integrity baselines and metadata-layer file concealment analysis frameworks.</p>
+          
+          <div class="dropdown-intel-content">
+            <div class="query-block">
+              <span class="lbl">DATA INTEGRITY &amp; ALTERATION TESTS (PowerShell Get-FileHash):</span>
+              <p class="desc">Created file baseline asset <code>original.txt</code> mapping exact fixed-length string fingerprints for MD5 (<code>AC7395D9FA3B8C47FE58E6FC7021336D</code>) and SHA-256 blocks. Validated that file renames (e.g., <code>renamed.txt</code>) leave cryptographic hashes unchanged since metadata does not alter content blocks. Documented the <strong>Avalanche Effect</strong> by appending a simulated log entry string, which completely scrambled the resulting signature matrix output to <code>366E2AC0E55600AE950178488C87D798</code>.</p>
+            </div>
+            <div class="query-block">
+              <span class="lbl">COVERT DATA CONCEALMENT ENGINEERING (Steghide Terminal Architecture):</span>
+              <p class="desc">Used Linux platforms to audit target file metadata blocks utilizing <code>exiftool sample.jpg</code>. Embedded highly confidential target payload tracks using <code>steghide embed -cf sample.jpg -ef secret.txt -sf sample_image.jpg</code> protected behind custom passphrase validation locks. Verified total payload recovery accuracy via <code>steghide extract -sf sample_image.jpg -xf extracted.txt</code>, showing identical byte match verifications matching baseline hash footprints.</p>
+            </div>
+          </div>
+          <button type="button" class="btn btn-red toggle-intel-btn">EXPAND COMPLETE INVESTIGATION PARAMETERS &darr;</button>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 06. Certifications & Training Section (Left Details + Right Animated Certificate Image) -->
+  <section id="certifications" class="section">
+    <div class="container reveal">
+      <div class="section-header">
+        <span class="section-num">06 //</span>
+        <h2 class="classic-heading">Credentials &amp; Certifications</h2>
+        <div class="header-line"></div>
+      </div>
+      <p class="section-subtitle">
+        <span class="green-text">[ VERIFIED_CREDENTIALS ]</span> Click any certificate or badge on the right to inspect the full-resolution credential.
+      </p>
+
+      <div class="cert-showcase-list">
+
+        <!-- Certification 1: Belkasoft Windows Forensics -->
+        <article class="cert-row-card card-hover">
+          <div class="cert-info-left">
+            <div class="cert-meta-top">
+              <span class="cert-badge green-bg">DIGITAL FORENSICS // 6 CPE CREDITS</span>
+              <span class="cert-date">ISSUED: MARCH 03, 2025</span>
+            </div>
+            <h3>Windows Forensics with Belkasoft</h3>
+            <h4 class="cert-issuer-name red-accent">Belkasoft &mdash; Forensics Made Easier</h4>
+            <p class="cert-desc">
+              Completed specialized digital forensics training focused on Windows OS artifact acquisition, registry and event log examination, memory analysis, and evidence reconstruction using Belkasoft forensic suites.
+            </p>
+            <div class="cert-verify-footer">
+              <span class="cert-id-tag">CERTIFICATE ID: v5wl959wxk &bull; RECIPIENT: Karthik Neetipalli</span>
+            </div>
+          </div>
+
+          <div class="cert-image-right" data-cert-title="Windows Forensics with Belkasoft (ID: v5wl959wxk)">
+            <div class="cert-scan-beam"></div>
+            <img 
+              src="belkasoft-cert.jpg" 
+              alt="Windows Forensics with Belkasoft Certificate" 
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="cert-img-placeholder">
+              <span class="green-text">[ SAVE AS belkasoft-cert.jpg ]</span>
+              <small>Belkasoft Windows Forensics Certificate</small>
+            </div>
+            <div class="cert-zoom-overlay">
+              <span>&#128269; INSPECT CERTIFICATE</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Certification 2: Cisco Networking Academy Ethical Hacker -->
+        <article class="cert-row-card card-hover">
+          <div class="cert-info-left">
+            <div class="cert-meta-top">
+              <span class="cert-badge red-bg">VERIFIED CREDENTIAL</span>
+              <span class="cert-date">ISSUED: FEBRUARY 03, 2025</span>
+            </div>
+            <h3>Ethical Hacker</h3>
+            <h4 class="cert-issuer-name green-text">Cisco Networking Academy</h4>
+            <p class="cert-desc">
+              Validated end-to-end offensive security methodology including reconnaissance, vulnerability scanning, wired/wireless network exploitation, application, cloud, mobile &amp; IoT security, post-exploitation, and professional penetration testing reporting.
+            </p>
+            <div class="cert-verify-footer">
+              <span class="cert-id-tag">CREDENTIAL: Student-Level Verified Badge &bull; RECIPIENT: Neetipalli Karthik</span>
+            </div>
+          </div>
+
+          <div class="cert-image-right badge-mode" data-cert-title="Cisco Networking Academy — Verified Ethical Hacker">
+            <div class="cert-scan-beam"></div>
+            <img 
+              src="cisco-ethical-hacker.png" 
+              alt="Cisco Ethical Hacker Verified Badge" 
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="cert-img-placeholder">
+              <span class="red-text">[ SAVE AS cisco-ethical-hacker.png ]</span>
+              <small>Cisco Verified Ethical Hacker Badge</small>
+            </div>
+            <div class="cert-zoom-overlay">
+              <span>&#128269; INSPECT BADGE</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Certification 3: ArIES IIT Roorkee & Coincent -->
+        <article class="cert-row-card card-hover">
+          <div class="cert-info-left">
+            <div class="cert-meta-top">
+              <span class="cert-badge green-bg">PROGRAM COMPLETION</span>
+              <span class="cert-date">NOV 10, 2022 &mdash; JAN 10, 2023</span>
+            </div>
+            <h3>Cyber Security and Ethical Hacking</h3>
+            <h4 class="cert-issuer-name red-accent">ArIES IIT Roorkee &amp; Coincent</h4>
+            <p class="cert-desc">
+              Successfully completed an intensive two-month practical training program covering core cybersecurity architecture, network defense fundamentals, vulnerability analysis, and ethical hacking methodologies.
+            </p>
+            <div class="cert-verify-footer">
+              <span class="cert-id-tag">CERTIFICATE ID: AIITR-230121127 &bull; ISSUED: 10-Jan-2023</span>
+            </div>
+          </div>
+
+          <div class="cert-image-right" data-cert-title="ArIES IIT Roorkee & Coincent — Cyber Security and Ethical Hacking (AIITR-230121127)">
+            <div class="cert-scan-beam"></div>
+            <img 
+              src="coincent-iitr-cert.jpg" 
+              alt="ArIES IIT Roorkee Coincent Certificate" 
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="cert-img-placeholder">
+              <span class="green-text">[ SAVE AS coincent-iitr-cert.jpg ]</span>
+              <small>ArIES IIT Roorkee Certificate</small>
+            </div>
+            <div class="cert-zoom-overlay">
+              <span>&#128269; INSPECT CERTIFICATE</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Certification 4: CYFOEDU Cyber Forensic & Ethical Hacking -->
+        <article class="cert-row-card card-hover">
+          <div class="cert-info-left">
+            <div class="cert-meta-top">
+              <span class="cert-badge red-bg">FOUNDATIONAL TRAINING</span>
+              <span class="cert-date">OCT 26, 2022 &mdash; NOV 30, 2022</span>
+            </div>
+            <h3>Cyber Forensic and Ethical Hacking</h3>
+            <h4 class="cert-issuer-name green-text">CYFOEDU</h4>
+            <p class="cert-desc">
+              Completed hands-on training in digital forensic investigation workflows, evidence handling, system reconnaissance, and foundational ethical hacking techniques.
+            </p>
+            <div class="cert-verify-footer">
+              <span class="cert-id-tag">RECIPIENT: N.B.A.S. Karthik &bull; ISSUED: Nov 30, 2022</span>
+            </div>
+          </div>
+
+          <div class="cert-image-right" data-cert-title="CYFOEDU — Cyber Forensic and Ethical Hacking">
+            <div class="cert-scan-beam"></div>
+            <img 
+              src="cyfoedu-cert.jpg" 
+              alt="CYFOEDU Certificate of Completion" 
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="cert-img-placeholder">
+              <span class="red-text">[ SAVE AS cyfoedu-cert.jpg ]</span>
+              <small>CYFOEDU Certificate</small>
+            </div>
+            <div class="cert-zoom-overlay">
+              <span>&#128269; INSPECT CERTIFICATE</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Full-Screen Certificate Lightbox Modal (Place right before <footer>) -->
+  <div class="cert-modal" id="cert-modal" aria-hidden="true">
+    <div class="cert-modal-box">
+      <div class="cert-modal-header">
+        <span id="cert-modal-title" class="green-text">CERTIFICATE INSPECTION</span>
+        <button type="button" id="cert-modal-close" class="cert-close-btn">&times; CLOSE</button>
+      </div>
+      <div class="cert-modal-body">
+        <img id="cert-modal-img" src="" alt="Full Certificate View" />
+      </div>
+    </div>
+  </div>
+
+
+ <!-- 07. Academic Education Section -->
+  <section id="education" class="section">
+    <div class="container reveal">
+      <div class="section-header">
+        <span class="section-num">07 //</span>
+        <h2 class="classic-heading">Academic Background</h2>
+        <div class="header-line"></div>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-marker active-node"></div>
+          <div class="timeline-content card-hover">
+            <span class="timeline-date">JULY 2022 &mdash; MAY 2026</span>
+            <h3>B.Tech Majoring in Cybersecurity Operations</h3>
+            <div class="timeline-org-row">
+              <span class="org-name">Parul University, Vadodara, Gujarat</span>
+              <span class="lab-badge">CGPA: 7.25 / 10</span>
+            </div>
+            <p class="timeline-desc">
+              Completed undergraduate engineering degree specializing in Network Defense, Security Operations Center (SOC) Workflows, Ethical Hacking, Digital Forensics, Cryptography, and Malware Analysis.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08. Contact Section ("Let's Secure Together" Split Layout + Symbol-Only Links) -->
+  <section id="contact" class="section">
+    <div class="container reveal">
+      <div class="section-header">
+        <span class="section-num">08 //</span>
+        <h2 class="classic-heading">Establish Connection</h2>
+        <div class="header-line"></div>
+      </div>
+
+      <div class="contact-split-grid">
+        
+        <!-- Left Column: Intro + Symbol-Only Direct Access Icons -->
+        <div class="contact-left-info">
+          <span class="gateway-tag">[ GATEWAY_COMMUNICATION_LINK ]</span>
+          <h3 class="gateway-heading">Let's Secure Together</h3>
+          <p class="gateway-desc">
+            Looking to initialize network telemetry tracking, ingest enterprise logs, build custom Splunk dashboards, or optimize alert logic triggers? Queue communication parameters into my active analyst buffer using the secure interface matrix.
+          </p>
+
+          <span class="symbols-label">// DIRECT ACCESS NODES (CLICK SYMBOL TO CONNECT)</span>
+
+          <!-- Symbol-Only Social & Direct Mail Access (No Raw URLs Displayed) -->
+          <div class="social-symbols-row">
+            
+            <!-- Direct Email Symbol -->
+            <a 
+              href="mailto:neetipallikarthik1@gmail.com?subject=SOC%20%2F%20Cybersecurity%20Opportunity" 
+              class="symbol-node node-red" 
+              aria-label="Direct Email"
+              data-tooltip="Direct Mail"
+            >
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+              </svg>
+            </a>
+
+            <!-- LinkedIn Symbol -->
+            <a 
+              href="https://www.linkedin.com/in/neetipalli-karthik" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              class="symbol-node node-green" 
+              aria-label="LinkedIn Profile"
+              data-tooltip="LinkedIn"
+            >
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+              </svg>
+            </a>
+
+            <!-- GitHub Symbol -->
+            <a 
+              href="https://github.com/karthiksk6" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              class="symbol-node node-red" 
+              aria-label="GitHub Repositories"
+              data-tooltip="GitHub"
+            >
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/>
+              </svg>
+            </a>
+
+          <!-- WhatsApp Direct Chat Symbol -->
+            <a 
+              href="https://wa.me/917207050555?text=Hi%20Karthik%2C%20I%20visited%20your%20Cybersecurity%20Portfolio%20and%20would%20like%20to%20connect." 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              class="symbol-node node-green" 
+              aria-label="WhatsApp Direct Chat"
+              data-tooltip="WhatsApp"
+            >
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.01-2.42c.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.15.07.15.12.32.02.51-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/>
+              </svg>
+            </a>
+
+          </div>
+        </div>
+
+        <!-- Right Column: Transmit Direct Metadata Parameters Form -->
+        <div class="gateway-form-card">
+          <div class="form-card-header">
+            <span>TRANSMIT DIRECT METADATA PARAMETERS</span>
+          </div>
+
+          <form id="secure-contact-form" class="gateway-form">
+            <div class="form-group">
+              <label for="sender-name">IDENTIFIER</label>
+              <input 
+                type="text" 
+                id="sender-name" 
+                name="name" 
+                placeholder="SENDER NAME / ORGANIZATION" 
+                required 
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="sender-payload">DATA PAYLOAD MESSAGE CONTENT</label>
+              <textarea 
+                id="sender-payload" 
+                name="message" 
+                rows="4" 
+                placeholder="Input security deployment targets, configuration specifications or mission requirements metadata here..." 
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="dispatch-btn">
+              DISPATCH PARAMETERS PACKET &#10148;
+            </button>
+
+            <div class="sla-indicator">
+              <span class="status-dot"></span>
+              <span>Expected processing window: less than 4 Hours</span>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Neetipalli Karthik // All Systems Operational.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
