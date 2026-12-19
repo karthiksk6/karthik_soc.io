@@ -1881,3 +1881,118 @@ footer {
     gap: 2.2rem;
   }
 }
+
+/* =========================================
+   15. ARSENAL DUAL-DIRECTION MARQUEE TRAIN
+   ========================================= */
+.arsenal-marquee-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.2rem 0;
+  overflow: hidden;
+}
+
+/* Faded Left & Right Edges */
+.marquee-row {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  width: max-content;
+  padding: 0.45rem 0;
+  will-change: transform;
+}
+
+/* Line 1: Slow-Motion LEFT -> RIGHT */
+.track-ltr {
+  animation: scrollLeftToRight 38s linear infinite;
+}
+
+/* Line 2: Slow-Motion RIGHT -> LEFT */
+.track-rtl {
+  animation: scrollRightToLeft 42s linear infinite;
+}
+
+/* Pause Train Smoothly When Mouse Hovers Over the Row */
+.marquee-row:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Individual Skill Car / Pill */
+.skill-pill {
+  flex-shrink: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  padding: 0.78rem 1.55rem;
+  border-radius: 6px;
+  white-space: nowrap;
+  cursor: default;
+  transition: transform 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skill-pill.pill-green {
+  border-left: 3px solid var(--matrix-green);
+}
+
+.skill-pill.pill-red {
+  border-left: 3px solid var(--crimson-red);
+}
+
+.skill-pill.pill-green:hover {
+  transform: translateY(-4px) scale(1.04);
+  border-color: var(--matrix-green);
+  color: var(--matrix-green);
+  box-shadow: 0 8px 22px rgba(0, 255, 102, 0.25);
+}
+
+.skill-pill.pill-red:hover {
+  transform: translateY(-4px) scale(1.04);
+  border-color: var(--crimson-red);
+  color: var(--crimson-red);
+  box-shadow: 0 8px 22px rgba(255, 42, 75, 0.25);
+}
+
+/* Seamless Infinite Keyframes */
+@keyframes scrollLeftToRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+@keyframes scrollRightToLeft {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
